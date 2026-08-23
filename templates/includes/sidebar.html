@@ -1,0 +1,74 @@
+{% comment %}
+  Sidebar navigation. Only 'dashboard' has a real URL right now (Phase 8).
+  The other links are placeholders (href="#") until their respective
+  phases add real URLs:
+    Students    -> Phase 11
+    Departments -> Phase 13
+    Courses     -> Phase 13
+    Subjects    -> Phase 14
+    Attendance  -> Phase 15
+    Marks       -> Phase 16
+    Fees        -> Phase 17
+  Each will be swapped for a real {% url %} tag as soon as it exists, so
+  this sidebar never needs a structural rewrite later — only link updates.
+{% endcomment %}
+<div class="offcanvas-lg offcanvas-start bg-dark" tabindex="-1" id="sidebarOffcanvas"
+     aria-labelledby="sidebarOffcanvasLabel">
+  <div class="offcanvas-header d-lg-none">
+    <h5 class="offcanvas-title text-white" id="sidebarOffcanvasLabel">Menu</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+            data-bs-target="#sidebarOffcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body d-lg-block p-0">
+    <ul class="nav nav-pills flex-column py-3 px-2">
+      <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}"
+           href="{% url 'dashboard' %}">
+          <i class="bi bi-speedometer2 me-2"></i>Dashboard
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name in 'student_list,student_add,student_detail,student_edit,student_delete' %}active{% endif %}"
+           href="{% url 'student_list' %}">
+          <i class="bi bi-people-fill me-2"></i>Students
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name in 'department_list,department_add,department_edit,department_delete' %}active{% endif %}"
+           href="{% url 'department_list' %}">
+          <i class="bi bi-building me-2"></i>Departments
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name in 'course_list,course_add,course_edit,course_delete' %}active{% endif %}"
+           href="{% url 'course_list' %}">
+          <i class="bi bi-journal-bookmark-fill me-2"></i>Courses
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name in 'subject_list,subject_add,subject_edit,subject_delete' %}active{% endif %}"
+           href="{% url 'subject_list' %}">
+          <i class="bi bi-book-fill me-2"></i>Subjects
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name in 'attendance_list,attendance_add,attendance_edit,attendance_delete' %}active{% endif %}"
+           href="{% url 'attendance_list' %}">
+          <i class="bi bi-calendar-check-fill me-2"></i>Attendance
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name in 'marks_list,marks_add,marks_edit,marks_delete' %}active{% endif %}"
+           href="{% url 'marks_list' %}">
+          <i class="bi bi-clipboard-data-fill me-2"></i>Marks
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link {% if request.resolver_match.url_name in 'fees_list,fees_add,fees_edit,fees_delete' %}active{% endif %}"
+           href="{% url 'fees_list' %}">
+          <i class="bi bi-cash-coin me-2"></i>Fees
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

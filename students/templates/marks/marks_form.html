@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} - Student Management System{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">{{ page_title }}</h2>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="{{ form.student.id_for_label }}" class="form-label">Student</label>
+            {{ form.student }}
+            {% for error in form.student.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ form.subject.id_for_label }}" class="form-label">Subject</label>
+            {{ form.subject }}
+            {% for error in form.subject.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label for="{{ form.exam_type.id_for_label }}" class="form-label">Exam Type</label>
+            {{ form.exam_type }}
+            {% for error in form.exam_type.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label for="{{ form.marks_obtained.id_for_label }}" class="form-label">Marks Obtained</label>
+            {{ form.marks_obtained }}
+            {% for error in form.marks_obtained.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-4">
+            <label for="{{ form.total_marks.id_for_label }}" class="form-label">Total Marks</label>
+            {{ form.total_marks }}
+            {% for error in form.total_marks.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ form.exam_date.id_for_label }}" class="form-label">Exam Date</label>
+            {{ form.exam_date }}
+            {% for error in form.exam_date.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg me-1"></i>Save
+          </button>
+          <a href="{% url 'marks_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} - Student Management System{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">{{ page_title }}</h2>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label for="{{ form.subject_name.id_for_label }}" class="form-label">Subject Name</label>
+            {{ form.subject_name }}
+            {% for error in form.subject_name.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-3">
+            <label for="{{ form.subject_code.id_for_label }}" class="form-label">Subject Code</label>
+            {{ form.subject_code }}
+            {% for error in form.subject_code.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-3">
+            <label for="{{ form.semester.id_for_label }}" class="form-label">Semester</label>
+            {{ form.semester }}
+            {% for error in form.semester.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+          <div class="col-md-6">
+            <label for="{{ form.course.id_for_label }}" class="form-label">Course</label>
+            {{ form.course }}
+            {% for error in form.course.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-lg me-1"></i>Save
+          </button>
+          <a href="{% url 'subject_list' %}" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

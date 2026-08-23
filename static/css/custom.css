@@ -1,0 +1,41 @@
+:root {
+  --sms-sidebar-width: 240px;
+  --sms-navbar-height: 56px;
+}
+
+body {
+  padding-top: var(--sms-navbar-height);
+  background-color: #f4f6f9;
+}
+
+/* Sidebar is fixed on large screens, and becomes an offcanvas drawer
+   below the lg breakpoint (handled by Bootstrap's .offcanvas-lg utility). */
+@media (min-width: 992px) {
+  #sidebarOffcanvas {
+    position: fixed;
+    top: var(--sms-navbar-height);
+    bottom: 0;
+    left: 0;
+    width: var(--sms-sidebar-width);
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .content-area {
+    margin-left: var(--sms-sidebar-width);
+  }
+}
+
+.nav-pills .nav-link.active {
+  background-color: var(--bs-primary);
+}
+
+.nav-pills .nav-link {
+  border-radius: 0.375rem;
+  margin-bottom: 0.25rem;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}

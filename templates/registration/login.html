@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Student Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+  <style>
+    body {
+      padding-top: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    }
+    .login-card { max-width: 420px; width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="card login-card shadow-lg mx-3">
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4">
+        <i class="bi bi-mortarboard-fill text-primary" style="font-size: 2.5rem;"></i>
+        <h4 class="mt-2 mb-0">Student Management System</h4>
+        <p class="text-muted small">Sign in to continue</p>
+      </div>
+
+      {% if form.errors %}
+        <div class="alert alert-danger py-2">
+          <i class="bi bi-exclamation-triangle-fill me-1"></i>
+          Your username and password didn't match. Please try again.
+        </div>
+      {% endif %}
+
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} py-2">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="{{ form.username.id_for_label }}" class="form-label">Username</label>
+          <input type="text" name="username" class="form-control" id="{{ form.username.id_for_label }}"
+                 autofocus required value="{{ form.username.value|default:'' }}">
+        </div>
+        <div class="mb-3">
+          <label for="{{ form.password.id_for_label }}" class="form-label">Password</label>
+          <input type="password" name="password" class="form-control" id="{{ form.password.id_for_label }}" required>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="bi bi-box-arrow-in-right me-1"></i>Login
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

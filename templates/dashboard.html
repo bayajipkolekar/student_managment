@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Student Management System{% endblock %}
+
+{% block extra_head %}
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">Dashboard</h2>
+
+  <!-- Stat cards -->
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-md-4 col-xl-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Total Students</div>
+          <div class="fs-3 fw-semibold">{{ total_students }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Total Courses</div>
+          <div class="fs-3 fw-semibold">{{ total_courses }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Total Departments</div>
+          <div class="fs-3 fw-semibold">{{ total_departments }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Total Subjects</div>
+          <div class="fs-3 fw-semibold">{{ total_subjects }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Present Today</div>
+          <div class="fs-3 fw-semibold text-success">{{ present_today }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Absent Today</div>
+          <div class="fs-3 fw-semibold text-danger">{{ absent_today }}</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-3">
+      <div class="card h-100">
+        <div class="card-body">
+          <div class="text-muted small">Pending Fees</div>
+          <div class="fs-3 fw-semibold text-warning">{{ pending_fees_count }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="row g-3">
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted small mb-3">Students by Department</h6>
+          {% if dept_labels %}
+            <canvas id="deptChart" height="220"></canvas>
+          {% else %}
+            <p class="text-muted small mb-0">No department data yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted small mb-3">Attendance (All-Time)</h6>
+          {% if total_present or total_absent %}
+            <canvas id="attendanceChart" height="220"></canvas>
+          {% else %}
+            <p class="text-muted small mb-0">No attendance data yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-12 col-xl-4">
+      <div class="card h-100">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted small mb-3">Fee Status</h6>
+          {% if fee_has_data %}
+            <canvas id="feeChart" height="220"></canvas>
+          {% else %}
+            <p class="text-muted small mb-0">No fee data yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{ dept_labels|json_script:"dept-labels-data" }}
+  {{ dept_counts|json_script:"dept-counts-data" }}
+  {{ fee_labels|json_script:"fee-labels-data" }}
+  {{ fee_counts|json_script:"fee-counts-data" }}
+{% endblock %}
+
+{% block extra_scripts %}
+  <script>
+    // Chart colors follow Bootstrap's palette so charts visually match
+    // the rest of the UI (cards, badges, etc.) without hard-coded hex
+    // values scattered through the JS.
+    const deptLabels = JSON.parse(document.getElementById('dept-labels-data').textContent);
+    const deptCounts = JSON.parse(document.getElementById('dept-counts-data').textContent);
+    const feeLabels = JSON.parse(document.getElementById('fee-labels-data').textContent);
+    const feeCounts = JSON.parse(document.getElementById('fee-counts-data').textContent);
+
+    if (deptLabels.length) {
+      new Chart(document.getElementById('deptChart'), {
+        type: 'bar',
+        data: {
+          labels: deptLabels,
+          datasets: [{
+            label: 'Students',
+            data: deptCounts,
+            backgroundColor: '#0d6efd',
+          }],
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+        },
+      });
+    }
+
+    {% if total_present or total_absent %}
+    new Chart(document.getElementById('attendanceChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+          data: [{{ total_present }}, {{ total_absent }}],
+          backgroundColor: ['#198754', '#dc3545'],
+        }],
+      },
+      options: { responsive: true },
+    });
+    {% endif %}
+
+    if (feeCounts.some(c => c > 0)) {
+      new Chart(document.getElementById('feeChart'), {
+        type: 'pie',
+        data: {
+          labels: feeLabels,
+          datasets: [{
+            data: feeCounts,
+            backgroundColor: ['#198754', '#ffc107', '#dc3545'],
+          }],
+        },
+        options: { responsive: true },
+      });
+    }
+  </script>
+{% endblock %}

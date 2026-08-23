@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Student - Student Management System{% endblock %}
+
+{% block content %}
+  <h2 class="mb-4">Delete Student</h2>
+
+  <div class="card">
+    <div class="card-body">
+      <p>
+        Are you sure you want to delete
+        <strong>{{ student.full_name }}</strong> ({{ student.student_id }})?
+      </p>
+      <p class="text-danger small">
+        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+        This will also permanently delete all of their attendance, marks,
+        and fee records. This action cannot be undone.
+      </p>
+
+      <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">
+          <i class="bi bi-trash me-1"></i>Yes, Delete
+        </button>
+        <a href="{% url 'student_list' %}" class="btn btn-outline-secondary">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

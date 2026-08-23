@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ student.full_name }} - Student Management System{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="mb-0">Student Profile</h2>
+    <a href="{% url 'student_list' %}" class="btn btn-outline-secondary btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Back to list
+    </a>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center">
+        <div class="card-body">
+          {% if student.profile_photo %}
+            <img src="{{ student.profile_photo.url }}" alt="{{ student.full_name }}"
+                 class="rounded-circle mb-3" width="120" height="120" style="object-fit: cover;">
+          {% else %}
+            <i class="bi bi-person-circle text-secondary" style="font-size: 6rem;"></i>
+          {% endif %}
+          <h5 class="mb-0">{{ student.full_name }}</h5>
+          <p class="text-muted mb-3">{{ student.student_id }}</p>
+
+          <div class="d-grid gap-2">
+            <a href="{% url 'student_edit' student.pk %}" class="btn btn-primary btn-sm">
+              <i class="bi bi-pencil me-1"></i>Edit Profile
+            </a>
+            <a href="{% url 'student_delete' student.pk %}" class="btn btn-outline-danger btn-sm">
+              <i class="bi bi-trash me-1"></i>Delete
+            </a>
+          </div>
+
+          <hr>
+
+          <div class="d-grid gap-2">
+            <a href="{% url 'attendance_list' %}?student={{ student.pk }}" class="btn btn-light btn-sm text-start">
+              <i class="bi bi-calendar-check-fill me-2"></i>Attendance
+            </a>
+            <a href="{% url 'marks_list' %}?student={{ student.pk }}" class="btn btn-light btn-sm text-start">
+              <i class="bi bi-clipboard-data-fill me-2"></i>Marks
+            </a>
+            <a href="{% url 'fees_list' %}?student={{ student.pk }}" class="btn btn-light btn-sm text-start">
+              <i class="bi bi-cash-coin me-2"></i>Fees
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card mb-4">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted small mb-3">Attendance Summary</h6>
+          <div class="row text-center g-3">
+            <div class="col-3">
+              <div class="fs-4 fw-semibold">{{ total_classes }}</div>
+              <div class="text-muted small">Total Classes</div>
+            </div>
+            <div class="col-3">
+              <div class="fs-4 fw-semibold text-success">{{ present_count }}</div>
+              <div class="text-muted small">Present</div>
+            </div>
+            <div class="col-3">
+              <div class="fs-4 fw-semibold text-danger">{{ absent_count }}</div>
+              <div class="text-muted small">Absent</div>
+            </div>
+            <div class="col-3">
+              <div class="fs-4 fw-semibold text-primary">{{ attendance_percentage }}%</div>
+              <div class="text-muted small">Attendance %</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted small mb-3">Marks Summary</h6>
+          <div class="row text-center g-3">
+            <div class="col-6">
+              <div class="fs-4 fw-semibold">{{ marks_count }}</div>
+              <div class="text-muted small">Exams Recorded</div>
+            </div>
+            <div class="col-6">
+              <div class="fs-4 fw-semibold text-primary">{{ overall_percentage }}%</div>
+              <div class="text-muted small">Overall Average</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-4">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted small mb-3">Fees Summary</h6>
+          {% if overall_fee_status %}
+            <div class="row text-center g-3">
+              <div class="col-4">
+                <div class="fs-5 fw-semibold">&#8377;{{ total_fee_sum }}</div>
+                <div class="text-muted small">Total Fee</div>
+              </div>
+              <div class="col-4">
+                <div class="fs-5 fw-semibold text-success">&#8377;{{ total_paid_sum }}</div>
+                <div class="text-muted small">Paid</div>
+              </div>
+              <div class="col-4">
+                <div class="fs-5 fw-semibold text-danger">&#8377;{{ total_remaining_sum }}</div>
+                <div class="text-muted small">Remaining</div>
+              </div>
+            </div>
+            <div class="mt-2">
+              {% if overall_fee_status == 'Paid' %}
+                <span class="badge bg-success">Paid</span>
+              {% elif overall_fee_status == 'Partial' %}
+                <span class="badge bg-warning text-dark">Partial</span>
+              {% else %}
+                <span class="badge bg-danger">Pending</span>
+              {% endif %}
+            </div>
+          {% else %}
+            <p class="text-muted small mb-0">No fee records yet.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h6 class="text-uppercase text-muted small mb-3">Personal Information</h6>
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8">{{ student.email }}</dd>
+
+            <dt class="col-sm-4">Phone</dt>
+            <dd class="col-sm-8">{{ student.phone }}</dd>
+
+            <dt class="col-sm-4">Date of Birth</dt>
+            <dd class="col-sm-8">{{ student.date_of_birth }}</dd>
+
+            <dt class="col-sm-4">Gender</dt>
+            <dd class="col-sm-8">{{ student.get_gender_display }}</dd>
+
+            <dt class="col-sm-4">Address</dt>
+            <dd class="col-sm-8">{{ student.address }}, {{ student.city }}, {{ student.state }} - {{ student.pincode }}</dd>
+          </dl>
+
+          <hr>
+
+          <h6 class="text-uppercase text-muted small mb-3">Academic Information</h6>
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Course</dt>
+            <dd class="col-sm-8">{{ student.course }}</dd>
+
+            <dt class="col-sm-4">Department</dt>
+            <dd class="col-sm-8">{{ student.department }}</dd>
+
+            <dt class="col-sm-4">Admission Date</dt>
+            <dd class="col-sm-8">{{ student.admission_date }}</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
